@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planwise + Prepwise: plan your week and your groceries. Free for life if you're early.</title>
+<meta name="description" content="Download Planwise and/or Prepwise before Jan 31, 2027 and every Pro feature is free for life, in every app we add to the suite. No card, no trial, nothing to cancel.">
+<meta property="og:title" content="Plan your week and your groceries. Free. Forever, if you're early.">
+<meta property="og:description" content="Download Planwise and/or Prepwise before Jan 31, 2027: every Pro feature free for life, in every app we add. No card, no trial.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#1d2433; --mute:#566074; --line:#e4e7ee; --bg:#fbfaf7; --card:#ffffff;
+    --plan:#7a3b8f; --plan-soft:#f4eaf7; --prep:#1d7a55; --prep-soft:#e6f4ed;
+    --future:#eef0f5; --warn:#fff6d6; --warn-line:#e8c95a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  img{max-width:100%;display:block}
+  a{color:#1a56c4}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px;overflow-wrap:break-word}
+  section{padding:44px 0}
+  h1{font-size:clamp(32px,5.4vw,54px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+  h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+  h3{margin:0 0 6px;font-size:20px}
+  p{margin:0 0 14px}
+  .sub{font-size:clamp(18px,2.2vw,21px);color:var(--mute);max-width:660px}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+  .fine{font-size:14px;color:var(--mute)}
+
+  .hero{padding:52px 0 20px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .hero-shots{display:flex;gap:14px;justify-content:center;align-items:flex-start}
+  .hero-shots .phone{width:44%}
+  .hero-shots .phone:nth-child(2){margin-top:34px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+  .cta{display:inline-block;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px}
+  .cta.plan{background:var(--plan)} .cta.prep{background:var(--prep)}
+  .cta:hover{filter:brightness(.88)}
+  .deadline{display:inline-block;background:var(--warn);border:1px solid var(--warn-line);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:700;margin-bottom:16px}
+
+  .phone{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 8px 28px rgba(29,36,51,.12)}
+  .phone img{width:100%;height:auto}
+
+  /* value stack */
+  .stack{display:grid;gap:14px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:start}
+  .item.plan{border-left:6px solid var(--plan)} .item.prep{border-left:6px solid var(--prep)}
+  .item.future{border-left:6px dashed #9aa0ad;background:var(--future)}
+  .item h3{margin:0}
+  .item ul{margin:8px 0 0;padding-left:20px;grid-column:1/-1} .item li{margin-bottom:4px}
+  .item .note{grid-column:1/-1;font-size:14px;color:var(--mute);margin:6px 0 0}
+  .price{text-align:right;font-weight:700;white-space:nowrap}
+  .price s{color:var(--mute);font-weight:600}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+  .tag.today{background:var(--prep-soft);color:var(--prep)}
+  .tag.soon{background:var(--warn);color:#7a5a00;border:1px solid var(--warn-line)}
+  .tag.future{background:#fff;color:var(--mute);border:1px dashed #9aa0ad}
+  .zero{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .zero div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700;text-align:center}
+  .zero span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+
+  .status{background:var(--warn);border:1px solid var(--warn-line);border-radius:14px;padding:16px 20px;font-size:16px;margin-top:22px}
+  .status strong{display:block;margin-bottom:2px}
+
+  /* apps */
+  .apps{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+  .app.plan{border-top:5px solid var(--plan)} .app.prep{border-top:5px solid var(--prep)}
+  .app ul{margin:0 0 14px;padding-left:20px} .app li{margin-bottom:5px}
+  .shots{display:flex;gap:12px;margin:16px 0}
+  .shots .phone{flex:1;min-width:0}
+
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+  .faq summary{font-weight:700;cursor:pointer}
+  .faq p{margin:10px 0 0}
+
+  /* share + email */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:680px}
+  .btn{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:13px 22px;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn.alt{background:#fff;color:var(--ink);border:1px solid #c8ccd8}
+  .btn:hover{filter:brightness(.9)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .share-text{background:#f7f7f9;border:1px dashed #c8ccd8;border-radius:10px;padding:12px 14px;font-size:15px;margin:12px 0}
+  .ok{color:var(--prep);font-weight:700;min-height:1.4em;margin-top:8px}
+  label{font-weight:700;display:block;margin-bottom:6px}
+  input[type=email],select,textarea{width:100%;font:inherit;padding:12px;border:1px solid #c8ccd8;border-radius:10px;background:#f7f7f9}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:14px 0}
+  .check input{margin-top:6px}
+  .mac-fields{display:none;margin:4px 0 8px;padding:14px 16px;background:var(--future);border-radius:12px}
+  .mac-fields.on{display:block}
+  .mac-fields .f{margin-bottom:12px}
+
+  .mac{background:var(--future);border:1px dashed #9aa0ad;border-radius:20px;padding:26px;max-width:680px}
+
+  .disclaimer{border-top:1px solid var(--line);padding:28px 0 56px;font-size:14px;color:var(--mute)}
+  .disclaimer p{max-width:780px}
+
+  @media (max-width:820px){
+    .hero-grid,.apps{grid-template-columns:1fr}
+    .hero-shots{order:2}
+    section{padding:34px 0}
+    .app{padding:20px}
+    .zero{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .item{grid-template-columns:1fr}
+    .price{text-align:left;white-space:normal}
+    .zero{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="deadline">Founding Member offer · download by Jan 31, 2027</span>
+      <h1>Plan your week and your groceries. Free. Forever, if you're early.</h1>
+      <p class="sub">Download Planwise and/or Prepwise before Jan 31, 2027 and you're a Founding Member: <strong>every Pro feature is free for life</strong>, in every app we ever add to the suite. No card, no trial, nothing to cancel.</p>
+      <div class="ctas">
+        <a class="cta plan" href="https://apps.apple.com/us/app/planwise-plnr/id6813515158">Get Planwise (iPhone, iPad)</a>
+        <a class="cta prep" href="https://apps.apple.com/us/app/prepwise-meal-prep/id6819878012">Get Prepwise (iPhone)</a>
+      </div>
+      <p class="fine">Both are on the App Store now. Download both to be a Founding Member of both. <a href="#how">How it works</a></p>
+    </div>
+    <div class="hero-shots" aria-label="Screenshots from the Planwise and Prepwise apps">
+      <div class="phone"><img src="img/planwise-board.png" alt="Planwise app screenshot: each day is a card, tasks listed under Nov 10" width="450" height="978"></div>
+      <div class="phone"><img src="img/prepwise-fit-to-macros.png" alt="Prepwise app screenshot: Fit any recipe to your macros" width="450" height="978"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="offer" style="padding-top:20px">
+  <div class="wrap">
+    <h2>What a Founding Member gets</h2>
+    <p class="sub" style="margin-bottom:22px">Only real things, and each one says whether it exists today or not.</p>
+
+    <div class="stack">
+      <div class="item plan">
+        <h3>Planwise Pro, free for life <span class="tag soon">Unlock arrives in the next update</span></h3>
+        <div class="price"><s>$1.99/mo · $11.99/yr · $24.99 once</s><br>$0</div>
+        <ul>
+          <li>Four more themes (Apple, Midnight, Pixelated, Arcade)</li>
+          <li>Reads your Apple Calendar onto the board</li>
+          <li>Subscribes to Blackboard, Canvas or any shared calendar feed</li>
+          <li>Pulls dates out of a syllabus, flyer, photo or web page</li>
+        </ul>
+        <p class="note">The board, quick capture, reminders and iCloud sync are already free for everyone. Pro prices are from the App Store listing, read 2026-12-17.</p>
+      </div>
+
+      <div class="item prep">
+        <h3>Prepwise, free <span class="tag today">Free today</span></h3>
+        <div class="price"><span class="fine">No paid Pro yet</span><br>$0</div>
+        <ul>
+          <li>Log food by voice, photo, barcode or search</li>
+          <li>"Fit to my macros" adjusts a recipe's amounts to your calorie and macro targets</li>
+          <li>Builds a grocery list from the recipe, grouped by store section</li>
+        </ul>
+        <p class="note">Prepwise has no paywall today. If we ever add a paid Pro to it, Founding Members get it free for life.</p>
+      </div>
+
+      <div class="item future">
+        <h3>Every future app in the suite <span class="tag future">Not released yet</span></h3>
+        <div class="price"><span class="fine">Not priced yet</span><br>$0 for you</div>
+        <ul>
+          <li>Study and training tools are in development. None of them is available today.</li>
+          <li>When they ship, the Pro features in each one are free for Founding Members, for life.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="zero" aria-label="Zero risk">
+      <div>No card<span>nothing to enter</span></div>
+      <div>No trial<span>no clock to beat</span></div>
+      <div>Nothing to cancel<span>no subscription</span></div>
+      <div>No catch<span>one optional ask, below</span></div>
+    </div>
+
+    <div class="status" role="note">
+      <strong>Where the Planwise unlock stands (2026-12-17)</strong>
+      The free-for-life unlock is written and passes our tests, and it ships in the next Planwise update. The version that is in App Review right now does not have it yet. Until the update lands, Planwise Pro still shows its normal prices on its screen: <em>please don't buy it</em>. If you downloaded by Jan 31, it unlocks by itself, and if you did buy it, you still keep what you bought.
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background:#f3f1ea">
+  <div class="wrap faq">
+    <h2>How it works</h2>
+    <details open><summary>What is the deadline, exactly?</summary>
+      <p>Download either app on or before <strong>Jan 31, 2027</strong>, wherever you are. (We count until the end of Jan 31 anywhere on Earth, so nobody loses a day to time zones.) That is a real date. After it, the apps stay on the App Store and the free parts stay free, but Founding Member status is closed.</p></details>
+    <details><summary>How does the app know I was early?</summary>
+      <p>The App Store records the date your Apple Account first downloaded each app. Planwise reads that date, checks Apple's signature on it, and unlocks Pro for good. There is nothing to sign up for and no code to type. It also works if you delete and reinstall, or use a new device on the same Apple Account.</p></details>
+    <details><summary>Do I need both apps?</summary>
+      <p>The date is recorded per app, so the cleanest way is to download both before the deadline. Each one then knows. You don't have to open them.</p></details>
+    <details><summary>I already downloaded one. Do I count?</summary>
+      <p>Yes. Anyone whose first download is before the deadline counts, including people who downloaded months ago.</p></details>
+    <details><summary>Do my friends count?</summary>
+      <p>Yes. Founding Member status applies to everyone who downloads before the deadline, so your friends get it too. Share the page below.</p></details>
+    <details><summary>What is the catch?</summary>
+      <p>There isn't a hidden one. We are new and want people using the apps and telling us what is missing. The one thing we ask is that, if you like them, you tell a friend.</p></details>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="wrap">
+    <h2>The two apps that exist today</h2>
+    <p class="sub" style="margin-bottom:24px">Both are live on the US App Store. Screenshots are from the real apps (Prepwise uses demo data).</p>
+    <div class="apps">
+      <article class="app plan">
+        <h3>Planwise</h3>
+        <ul>
+          <li>Every day is a card. See today, tomorrow and the whole week at once.</li>
+          <li>Type "dentist Thursday at 3" or say it, and it files the task on the right day.</li>
+          <li>Syncs across your iPhone and iPad with iCloud.</li>
+        </ul>
+        <div class="shots">
+          <div class="phone"><img src="img/planwise-board.png" alt="Planwise screenshot: days as cards" loading="lazy" width="450" height="978"></div>
+          <div class="phone"><img src="img/planwise-add-one-line.png" alt="Planwise screenshot: add a task in one line, 'Dinner with Sam Friday at 7pm'" loading="lazy" width="450" height="978"></div>
+        </div>
+        <a class="cta plan" href="https://apps.apple.com/us/app/planwise-plnr/id6813515158">Planwise on the App Store</a>
+      </article>
+
+      <article class="app prep">
+        <h3>Prepwise</h3>
+        <ul>
+          <li>Log food by voice, photo, barcode or search.</li>
+          <li>"Fit to my macros" adjusts a recipe to your targets.</li>
+          <li>Grocery list from the recipe, grouped by store section.</li>
+        </ul>
+        <div class="shots">
+          <div class="phone"><img src="img/prepwise-fit-to-macros.png" alt="Prepwise screenshot: Fit any recipe to your macros" loading="lazy" width="450" height="978"></div>
+          <div class="phone"><img src="img/prepwise-grocery-list.png" alt="Prepwise screenshot: grocery list with Produce and Bakery sections" loading="lazy" width="450" height="978"></div>
+          <div class="phone"><img src="img/prepwise-macros-left.png" alt="Prepwise screenshot: calories and macros left at a glance" loading="lazy" width="450" height="978"></div>
+        </div>
+        <a class="cta prep" href="https://apps.apple.com/us/app/prepwise-meal-prep/id6819878012">Prepwise on the App Store</a>
+      </article>
+    </div>
+    <p class="fine" style="margin-top:18px">Both apps are new. Planwise and Prepwise have no App Store ratings yet, so yours counts for a lot.</p>
+  </div>
+</section>
+
+<section id="share" style="background:#f3f1ea">
+  <div class="wrap">
+    <h2>Share it with your people</h2>
+    <div class="panel">
+      <p>Founding Member status applies to everyone who downloads before the deadline, so your friends get it too. Send them this page:</p>
+      <div class="share-text" id="shareText">Planwise (a planner) and Prepwise (meal prep) are both free to download, and anyone who gets them before Jan 31, 2027 gets Pro free for life: https://ynpwznn5jp-hue.github.io/suite/</div>
+      <div class="row">
+        <button class="btn" id="shareBtn" type="button">Share</button>
+        <button class="btn alt" id="copyBtn" type="button">Copy link</button>
+      </div>
+      <div class="ok" id="shareOk" role="status" aria-live="polite"></div>
+      <p class="fine" style="margin:6px 0 0">And if you like an app, a rating on the App Store is the best thing you can do for it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="notify">
+  <div class="wrap">
+    <h2>Tell me when new apps drop</h2>
+    <div class="panel">
+      <p>Optional, and the only other thing we ask. Add your email and I'll write once when a new app in the suite is out. No newsletter, no selling your address.</p>
+      <form id="notifyForm">
+        <div style="margin-bottom:6px"><label for="em">Email</label>
+          <input id="em" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <label class="check"><input type="checkbox" id="macBox"> <span>Also tell me about the Mac app (LearnWise, see below)</span></label>
+        <div class="mac-fields" id="macFields">
+          <div class="f"><label for="os">Which computer do you use?</label>
+            <select id="os"><option value="">Skip</option><option>Mac, macOS 26 or later</option><option>Mac, older than macOS 26</option><option>Windows or other</option></select></div>
+          <div class="f"><label for="anki">Do you use Anki?</label>
+            <select id="anki"><option value="">Skip</option><option>Yes</option><option>No</option></select></div>
+          <div class="f"><label for="pay">Just curious: what would you pay once for it? (not a price, no commitment)</label>
+            <select id="pay"><option value="">Skip</option><option>$19</option><option>$29</option><option>$39</option><option>$49</option><option>I'd rather subscribe, $5 to $10 a month</option><option>I wouldn't pay</option></select></div>
+          <div class="f"><label for="want">What would you want it to do? (optional)</label>
+            <textarea id="want" rows="2"></textarea></div>
+        </div>
+        <button class="btn" type="submit">Email me when it's out</button>
+        <p class="fine" style="margin:10px 0 0">This opens your email app with a short message to me, already written. Nothing is sent until you press send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="mac" style="padding-top:0">
+  <div class="wrap">
+    <div class="mac">
+      <span class="tag future" style="margin:0 0 10px">Not available yet</span>
+      <h2 style="margin-top:6px">Coming to Mac: LearnWise</h2>
+      <p>LearnWise turns your lectures and readings into notes, Anki cards and audio. It records or takes in a lecture, transcribes it, and builds lesson notes, flashcards for Anki and audio you can listen to.</p>
+      <p><strong>It is not on the App Store or anywhere else yet, and there is no release date.</strong> It needs a Mac on macOS 26 or later. We are only finding out whether enough people want it before we build the public version. Tick "Also tell me about the Mac app" in the box above to join the Mac waitlist.</p>
+      <a class="btn alt" href="#notify" id="macJoin">Join the Mac waitlist</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap disclaimer">
+  <p><strong>Planwise, Prepwise and LearnWise are not a medical, coaching or tutoring service.</strong> They are planning and tracking tools. They do not give medical advice, and nutrition numbers are estimates. Talk to a doctor or dietitian about your health.</p>
+  <p>Planwise and Prepwise are made by one independent developer and are on the Apple App Store. Prices are in US dollars and were read from the App Store listing on 2026-12-17. This page has no cookies, ads, trackers or analytics scripts. Contact: <a href="mailto:christopherdunn321@gmail.com">christopherdunn321@gmail.com</a>.</p>
+</footer>
+
+<script>
+(function(){
+  var URL_ = "https://ynpwznn5jp-hue.github.io/suite/";
+  var TEXT = "Planwise (a planner) and Prepwise (meal prep) are both free to download, and anyone who gets them before Jan 31, 2027 gets Pro free for life:";
+  var ok = document.getElementById('shareOk');
+  function say(m){ ok.textContent = m; }
+
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if (navigator.share) {
+      navigator.share({title: "Planwise + Prepwise: free for life if you're early", text: TEXT, url: URL_}).catch(function(){});
+    } else {
+      copy(TEXT + " " + URL_, "Copied. Paste it into a message.");
+    }
+  });
+  document.getElementById('copyBtn').addEventListener('click', function(){ copy(URL_, "Link copied."); });
+
+  function copy(s, msg){
+    function fallback(){
+      var t = document.createElement('textarea'); t.value = s; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); say(msg); } catch(e) { say("Select the text above and copy it."); }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(s).then(function(){ say(msg); }, fallback);
+    } else { fallback(); }
+  }
+
+  var mac = document.getElementById('macBox'), fields = document.getElementById('macFields');
+  mac.addEventListener('change', function(){ fields.classList.toggle('on', mac.checked); });
+  document.getElementById('macJoin').addEventListener('click', function(){ mac.checked = true; fields.classList.add('on'); });
+
+  document.getElementById('notifyForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('em').value.trim();
+    if (!email) return;
+    var lines = ["Please email me when a new app in the suite is out.", "", "My email: " + email];
+    var subject = "Tell me when new apps drop";
+    if (mac.checked) {
+      subject = "Tell me when new apps drop (and the Mac app)";
+      lines.push("", "I also want to hear about the Mac app (LearnWise).");
+      [["os","Computer"],["anki","Uses Anki"],["pay","Would pay once"],["want","Wants it to"]].forEach(function(p){
+        var v = document.getElementById(p[0]).value.trim(); if (v) lines.push(p[1] + ": " + v);
+      });
+    }
+    window.location.href = "mailto:christopherdunn321@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  });
+})();
+</script>
+</body>
+</html>
